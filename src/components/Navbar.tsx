@@ -49,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigateView }) =
             className="bf-nav-link"
             onClick={() => handleLink('site', 'dra-marli')}
           >
-            Dra. Marli
+            Equipe
           </button>
           <button
             type="button"
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigateView }) =
             onClick={() => handleLink('comunidade')}
           >
             <Sparkles size={14} strokeWidth={1.7} />
-            Comunidade Flow
+            Mulher Inteira
           </button>
         </nav>
 
@@ -65,9 +65,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigateView }) =
           <button
             type="button"
             className="bf-btn bf-btn--primary bf-btn--sm"
-            onClick={() => handleLink('site', 'agendar')}
+            onClick={() => handleLink('site', 'fale-conosco')}
           >
-            Agendar Acolhimento
+            Fale Conosco
           </button>
         </div>
 
@@ -90,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigateView }) =
             Terapias Integrativas
           </button>
           <button type="button" className="bf-nav-link" onClick={() => handleLink('site', 'dra-marli')}>
-            Dra. Marli Paulino
+            Dra. Marli & Equipe
           </button>
           <button
             type="button"
@@ -99,15 +99,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigateView }) =
             style={{ width: 'fit-content' }}
           >
             <Sparkles size={14} strokeWidth={1.7} />
-            Entrar na Comunidade Flow
+            Comunidade Mulher Inteira
           </button>
           <button
             type="button"
             className="bf-btn bf-btn--primary bf-btn--sm"
-            onClick={() => handleLink('site', 'agendar')}
+            onClick={() => handleLink('site', 'fale-conosco')}
             style={{ marginTop: '0.35rem', width: 'fit-content' }}
           >
-            Agendar Acolhimento
+            Fale Conosco
           </button>
         </div>
       )}

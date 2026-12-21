@@ -106,7 +106,7 @@ export const TherapyModal: React.FC<TherapyModalProps> = ({
             className="bf-btn bf-btn--primary"
             onClick={() => onSchedule(therapy.name)}
           >
-            Quero conversar sobre {therapy.name}
+            Falar com a clínica sobre {therapy.name}
             <ArrowRight size={16} strokeWidth={1.6} />
           </button>
           <button type="button" className="bf-btn bf-btn--outline" onClick={onClose}>

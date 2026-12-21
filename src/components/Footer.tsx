@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateView }) => {
                   onClick={() => onNavigateView('comunidade')}
                   style={{ background: 'none', border: 'none', padding: 0, color: 'var(--bf-gold)', cursor: 'pointer' }}
                 >
-                  Comunidade Flow (Ecossistema)
+                  Comunidade Mulher Inteira (Ecossistema)
                 </button>
               </li>
             </ul>

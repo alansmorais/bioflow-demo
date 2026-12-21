@@ -65,8 +65,27 @@ export const BRAND = {
       'https://www.google.com/maps/search/?api=1&query=Av.+Em%C3%ADlio+Granato+6715+Praia+Canto+do+Mar+S%C3%A3o+Sebasti%C3%A3o+SP+11601-027',
     // Substituir pelo número oficial da clínica (formato DDI+DDD+Número, apenas dígitos)
     whatsappNumber: '5512999999999',
+    conciergeName: 'Andressa',
     hours: 'Segunda a Sexta • 08h às 19h (Atendimento com hora marcada)',
   },
+  communityName: 'Mulher Inteira',
+  team: [
+    {
+      role: 'Sócia • Gestão & Cuidado',
+      name: 'Ana',
+      note: 'Espaço reservado para foto oficial, formação e apresentação na Clínica Bio Flow.',
+    },
+    {
+      role: 'Profissional Integrativa',
+      name: 'Especialista Bio Flow',
+      note: 'Espaço reservado para apresentação da profissional, registro de conselho e terapias.',
+    },
+    {
+      role: 'Profissional Integrativa',
+      name: 'Especialista Bio Flow',
+      note: 'Espaço reservado para apresentação da profissional, registro de conselho e terapias.',
+    },
+  ],
 } as const;
 
 export const THERAPIES: TherapyItem[] = [

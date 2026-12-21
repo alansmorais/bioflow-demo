@@ -218,8 +218,8 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onBackToSite }) =>
           <div className="bf-proto-label">
             <Sparkles size={16} color="var(--bf-gold)" />
             <span>
-              <strong>Protótipo Navegável • Comunidade Flow</strong> — alterne o perfil para testar o
-              ecossistema híbrido:
+              <strong>Modelo Navegável • Comunidade Mulher Inteira</strong> — alterne o perfil para
+              visualizar o ecossistema:
             </span>
           </div>
 
@@ -240,8 +240,8 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onBackToSite }) =>
         </div>
 
         <div className="bf-community-layout">
-          {/* Sidebar Serena */}
-          <aside className="bf-community-sidebar" aria-label="Espaços da Comunidade Flow">
+          {/* Sidebar Serena (no celular fica em fluxo normal em pílulas, sem cobrir o conteúdo) */}
+          <aside className="bf-community-sidebar" aria-label="Espaços da Comunidade Mulher Inteira">
             <div className="bf-sidebar-profile">
               <strong>
                 {tier === 'visitante' ? 'Olá, Visitante' : `Olá, ${meta.greetingName}`}
@@ -259,48 +259,50 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onBackToSite }) =>
               </p>
             </div>
 
-            <button
-              type="button"
-              className={`bf-sidebar-btn ${activeTab === 'inicio' ? 'bf-sidebar-btn--active' : ''}`}
-              onClick={() => setActiveTab('inicio')}
-            >
-              <Compass size={17} strokeWidth={1.6} />
-              Início Flow
-            </button>
-            <button
-              type="button"
-              className={`bf-sidebar-btn ${activeTab === 'trilhas' ? 'bf-sidebar-btn--active' : ''}`}
-              onClick={() => setActiveTab('trilhas')}
-            >
-              <BookOpen size={17} strokeWidth={1.6} />
-              Trilhas de Consciência
-            </button>
-            <button
-              type="button"
-              className={`bf-sidebar-btn ${activeTab === 'circulos' ? 'bf-sidebar-btn--active' : ''}`}
-              onClick={() => setActiveTab('circulos')}
-            >
-              <Users size={17} strokeWidth={1.6} />
-              Círculos de Escuta
-            </button>
-            <button
-              type="button"
-              className={`bf-sidebar-btn ${activeTab === 'agenda' ? 'bf-sidebar-btn--active' : ''}`}
-              onClick={() => setActiveTab('agenda')}
-            >
-              <Calendar size={17} strokeWidth={1.6} />
-              Encontros & Agenda
-            </button>
-            <button
-              type="button"
-              className={`bf-sidebar-btn ${activeTab === 'diario' ? 'bf-sidebar-btn--active' : ''}`}
-              onClick={() => setActiveTab('diario')}
-            >
-              <Feather size={17} strokeWidth={1.6} />
-              Diário “O Corpo Fala”
-            </button>
+            <div className="bf-sidebar-nav">
+              <button
+                type="button"
+                className={`bf-sidebar-btn ${activeTab === 'inicio' ? 'bf-sidebar-btn--active' : ''}`}
+                onClick={() => setActiveTab('inicio')}
+              >
+                <Compass size={17} strokeWidth={1.6} />
+                Início
+              </button>
+              <button
+                type="button"
+                className={`bf-sidebar-btn ${activeTab === 'trilhas' ? 'bf-sidebar-btn--active' : ''}`}
+                onClick={() => setActiveTab('trilhas')}
+              >
+                <BookOpen size={17} strokeWidth={1.6} />
+                Trilhas
+              </button>
+              <button
+                type="button"
+                className={`bf-sidebar-btn ${activeTab === 'circulos' ? 'bf-sidebar-btn--active' : ''}`}
+                onClick={() => setActiveTab('circulos')}
+              >
+                <Users size={17} strokeWidth={1.6} />
+                Círculos
+              </button>
+              <button
+                type="button"
+                className={`bf-sidebar-btn ${activeTab === 'agenda' ? 'bf-sidebar-btn--active' : ''}`}
+                onClick={() => setActiveTab('agenda')}
+              >
+                <Calendar size={17} strokeWidth={1.6} />
+                Encontros
+              </button>
+              <button
+                type="button"
+                className={`bf-sidebar-btn ${activeTab === 'diario' ? 'bf-sidebar-btn--active' : ''}`}
+                onClick={() => setActiveTab('diario')}
+              >
+                <Feather size={17} strokeWidth={1.6} />
+                Diário Corporal
+              </button>
+            </div>
 
-            <div style={{ marginTop: '0.85rem', paddingTop: '0.85rem', borderTop: '1px solid var(--bf-border)' }}>
+            <div style={{ marginTop: '0.45rem', paddingTop: '0.75rem', borderTop: '1px solid var(--bf-border)' }}>
               <button
                 type="button"
                 className="bf-sidebar-btn"
@@ -319,7 +321,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onBackToSite }) =>
               <>
                 <div className="bf-welcome-banner">
                   <div>
-                    <span className="bf-eyebrow">Comunidade Bio Flow®</span>
+                    <span className="bf-eyebrow">Comunidade Mulher Inteira • Bio Flow®</span>
                     <h1 style={{ fontSize: 'clamp(2rem, 3.2vw, 2.75rem)', marginTop: '0.65rem' }}>
                       Você merece ser <span className="bf-serif-italic">Flow</span>.
                     </h1>
@@ -1123,9 +1125,9 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onBackToSite }) =>
                     <button
                       type="button"
                       className="bf-btn bf-btn--outline bf-btn--sm"
-                      onClick={() => onBackToSite('agendar')}
+                      onClick={() => onBackToSite('fale-conosco')}
                     >
-                      Levar minha jornada para uma consulta
+                      Falar com a clínica sobre minha jornada
                     </button>
                   </div>
                 </form>

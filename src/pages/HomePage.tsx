@@ -14,6 +14,9 @@ import {
 import { BRAND, THERAPIES, type TherapyItem } from '../data/brand';
 import { ButterflyEmblem, InstagramIcon, WaveDivider } from '../components/BotanicalAccents';
 import { TherapyModal } from '../components/TherapyModal';
+import heroSanctuaryImg from '../assets/images/hero-sanctuary.jpg';
+import botanicalRitualImg from '../assets/images/botanical-ritual.jpg';
+import communityGatheringImg from '../assets/images/community-gathering.jpg';
 
 interface HomePageProps {
   onOpenCommunity: () => void;
@@ -34,7 +37,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
     setSelectedTherapy(null);
     setFormState((prev) => ({ ...prev, interest: therapyName }));
     setSubmitted(false);
-    const el = document.getElementById('agendar');
+    const el = document.getElementById('fale-conosco');
     el?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -45,9 +48,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
 
   const buildWhatsappUrl = () => {
     const text = [
-      `Olá, Dra. Marli e equipe BIO FLOW!`,
+      `Olá, ${BRAND.clinic.conciergeName} e equipe BIO FLOW!`,
       `Meu nome é ${formState.name || 'Visitante'}.`,
-      `Tenho interesse em: ${formState.interest} (${formState.modality}).`,
+      `Gostaria de conversar sobre: ${formState.interest} (${formState.modality}).`,
       formState.message ? `Um pouco sobre o que busco: ${formState.message}` : '',
     ]
       .filter(Boolean)
@@ -72,8 +75,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
             </p>
 
             <div className="bf-hero-ctas">
-              <a href="#agendar" className="bf-btn bf-btn--primary">
-                Agendar Acolhimento
+              <a href="#fale-conosco" className="bf-btn bf-btn--primary">
+                Fale Conosco
                 <ArrowRight size={16} strokeWidth={1.6} />
               </a>
               <button
@@ -82,7 +85,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
                 onClick={onOpenCommunity}
               >
                 <Sparkles size={15} strokeWidth={1.6} />
-                Explorar a Comunidade Flow
+                Comunidade {BRAND.communityName}
               </button>
             </div>
 
@@ -100,7 +103,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
           <div className="bf-hero-visual">
             <div className="bf-hero-frame">
               <img
-                src="./images/hero-sanctuary.jpg"
+                src={heroSanctuaryImg}
                 alt="Ambiente acolhedor inspirado na estética serena e natural da clínica BIO FLOW"
               />
             </div>
@@ -121,7 +124,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
         <div className="bf-container bf-manifesto-grid">
           <div className="bf-manifesto-img">
             <img
-              src="./images/botanical-ritual.jpg"
+              src={botanicalRitualImg}
               alt="Composição botânica em linho marfim e madeira natural representando equilíbrio e cuidado"
             />
           </div>
@@ -242,6 +245,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
               </div>
             </div>
           </div>
+
+          <div className="bf-team-strip" aria-label="Equipe multidisciplinar da Clínica Bio Flow">
+            {BRAND.team.map((member, index) => (
+              <div key={`${member.name}-${index}`} className="bf-team-card">
+                <span>{member.role}</span>
+                <strong>{member.name}</strong>
+                <p>{member.note}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -250,15 +263,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
         <div className="bf-container">
           <div className="bf-eco-showcase">
             <div>
-              <span className="bf-eyebrow">Ecossistema Digital Bio Flow</span>
+              <span className="bf-eyebrow">Ecossistema • Comunidade {BRAND.communityName}</span>
               <h2 className="bf-section-title">
                 A cura continua além das{' '}
                 <span className="bf-serif-italic">paredes do consultório</span>
               </h2>
               <p className="bf-section-desc">
-                A <strong>Comunidade Flow</strong> vive dentro do nosso próprio site — um
-                refúgio silencioso e sem ruído de redes sociais onde mulheres constroem saúde
-                com acompanhamento contínuo, trilhas conscientes e acolhimento real.
+                Da clínica presencial ao portal exclusivo da <strong>Comunidade {BRAND.communityName}</strong>{' '}
+                (em domínio próprio conectado à BIO FLOW®): um refúgio acolhedor onde mulheres
+                constroem saúde com trilhas integrativas, encontros e acompanhamento contínuo.
               </p>
 
               <div className="bf-eco-features">
@@ -298,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
                 onClick={onOpenCommunity}
               >
                 <Sparkles size={16} strokeWidth={1.6} />
-                Entrar no Protótipo da Comunidade Flow
+                Ver Modelo da Comunidade {BRAND.communityName}
                 <ArrowRight size={16} strokeWidth={1.6} />
               </button>
             </div>
@@ -306,7 +319,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
               <div className="bf-eco-photo">
                 <img
-                  src="./images/community-gathering.jpg"
+                  src={communityGatheringImg}
                   alt="Mulheres em conversa serena em ambiente iluminado com madeira natural e linho marfim"
                 />
               </div>
@@ -329,18 +342,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
 
       <WaveDivider flip />
 
-      {/* ==================== CLÍNICA PRESENCIAL & AGENDAMENTO ==================== */}
-      <section id="agendar" className="bf-section">
+      {/* ==================== CLÍNICA PRESENCIAL & FALE CONOSCO ==================== */}
+      <section id="fale-conosco" className="bf-section">
         <div className="bf-container">
           <div className="bf-section-header">
-            <span className="bf-eyebrow">Acolhimento & Contato</span>
+            <span className="bf-eyebrow">Fale Conosco</span>
             <h2 className="bf-section-title">
-              Dê o primeiro passo no seu{' '}
-              <span className="bf-serif-italic">caminho de cuidado</span>
+              Converse com nossa equipe e dê o{' '}
+              <span className="bf-serif-italic">primeiro passo</span>
             </h2>
             <p className="bf-section-desc">
-              Seja para uma avaliação presencial em São Sebastião ou para fazer parte da
-              Comunidade Flow, conte em poucas palavras como podemos acolher você.
+              Nosso atendimento é humano do início ao fim. Ao clicar em Fale Conosco, a{' '}
+              <strong>{BRAND.clinic.conciergeName}</strong> recebe você diretamente no WhatsApp da
+              clínica para tirar dúvidas e organizar seu horário com tranquilidade.
             </p>
           </div>
 
@@ -425,10 +439,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
                     <h3 style={{ fontSize: '1.65rem' }}>Recebemos seu pedido de acolhimento</h3>
                   </div>
                   <p style={{ color: 'var(--bf-ink-muted)', fontSize: '0.93rem' }}>
-                    Obrigada, <strong>{formState.name}</strong>. Preparamos sua mensagem com
-                    foco em <strong>{formState.interest}</strong> ({formState.modality}). Se
-                    preferir agilizar agora, clique abaixo para iniciar o atendimento no
-                    WhatsApp da clínica:
+                    Obrigada, <strong>{formState.name}</strong>. Sua mensagem sobre{' '}
+                    <strong>{formState.interest}</strong> ({formState.modality}) está pronta.
+                    Clique abaixo para falar direto com a <strong>{BRAND.clinic.conciergeName}</strong>{' '}
+                    no WhatsApp da clínica:
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                     <a
@@ -438,7 +452,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
                       className="bf-btn bf-btn--primary"
                     >
                       <MessageCircle size={16} strokeWidth={1.6} />
-                      Continuar pelo WhatsApp
+                      Falar com a {BRAND.clinic.conciergeName} no WhatsApp
                     </a>
                     <button
                       type="button"
@@ -453,10 +467,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
                 <form onSubmit={handleSubmit} className="bf-form-grid">
                   <div>
                     <h3 style={{ fontSize: '1.75rem', marginBottom: '0.25rem' }}>
-                      Solicitar Pré-Agendamento ou Convite Flow
+                      Fale Conosco — Atendimento Humanizado
                     </h3>
                     <p style={{ fontSize: '0.88rem', color: 'var(--bf-ink-muted)' }}>
-                      Preencha com tranquilidade — respondemos de forma humana e individual.
+                      Preencha rapidamente e a <strong>{BRAND.clinic.conciergeName}</strong> assume
+                      a conversa com você pelo WhatsApp para orientar e agendar.
                     </p>
                   </div>
 
@@ -503,8 +518,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
                         <option value="Ozonioterapia">Ozonioterapia</option>
                         <option value="Terapia Neural">Terapia Neural</option>
                         <option value="Fisioterapia">Fisioterapia</option>
-                        <option value="Entrar na Comunidade Flow">
-                          Entrar na Comunidade Flow
+                        <option value="Comunidade Mulher Inteira">
+                          Comunidade Mulher Inteira
                         </option>
                       </select>
                     </div>
@@ -542,7 +557,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenCommunity }) => {
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem' }}>
                     <button type="submit" className="bf-btn bf-btn--primary">
-                      Enviar pedido de acolhimento
+                      Falar com a clínica no WhatsApp
                       <ArrowRight size={16} strokeWidth={1.6} />
                     </button>
                     <span style={{ fontSize: '0.78rem', color: 'var(--bf-ink-muted)' }}>
