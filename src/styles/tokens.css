@@ -1,0 +1,54 @@
+/* ==========================================================================
+   BIO FLOW® — Manual Oficial de Identidade Visual (Design Tokens)
+   Estética: Clean Premium, Espaços Amplos, Sofisticação Silenciosa
+   ========================================================================== */
+
+:root {
+  /* Paleta Oficial BIO FLOW® */
+  --bf-serenity: #5F88A8;        /* Azul Serenity Bio Flow — Cor principal */
+  --bf-serenity-soft: #7B9EB8;
+  --bf-serenity-tint: #EEF3F7;   /* Fundo sutil derivado do Azul Serenity */
+  --bf-gold: #C8A26A;            /* Dourado Suave — Destaques e elementos premium */
+  --bf-gold-tint: #F6EFE3;
+  --bf-ivory: #F7F4EE;           /* Marfim Claro — Fundos principais */
+  --bf-ivory-deep: #EFE9DD;      /* Superfície secundária quente */
+  --bf-wood: #8B6A4E;            /* Madeira Natural — Detalhes e conexão humana */
+  --bf-wood-tint: #F2ECE6;
+  --bf-deep-blue: #1F4E79;       /* Azul Profundo — Títulos e autoridade */
+  --bf-deep-blue-dark: #163A5B;
+
+  /* Neutros orgânicos de leitura */
+  --bf-surface: #FFFFFF;
+  --bf-surface-warm: #FCFBF8;
+  --bf-ink: #243747;             /* Texto principal suave derivado do Azul Profundo */
+  --bf-ink-muted: #5A6B78;       /* Texto secundário leve */
+  --bf-border: rgba(95, 136, 168, 0.16);
+  --bf-border-warm: rgba(139, 106, 78, 0.16);
+  --bf-border-gold: rgba(200, 162, 106, 0.35);
+
+  /* Tipografia Oficial */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Escala de Espaçamento (Espaços amplos e respiração visual) */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6.5rem;
+  --container-max: 1180px;
+
+  /* Raios orgânicos e sombras muito sutis */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 36px rgba(31, 78, 121, 0.05);
+  --shadow-hover: 0 18px 48px rgba(31, 78, 121, 0.09);
+  --shadow-subtle: 0 4px 18px rgba(139, 106, 78, 0.06);
+
+  /* Transições fluidas */
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+}
